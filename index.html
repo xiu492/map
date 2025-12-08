@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地理探索签到游戏 (网页版)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- 用于图标的字体 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-treasure-chest"></i> 地理探索签到</h1>
+            <p class="subtitle">根据罗盘指引，寻找你周围的虚拟宝藏！</p>
+        </header>
+
+        <main>
+            <!-- 状态与信息面板 -->
+            <div class="panel status-panel">
+                <div class="status-item">
+                    <span class="label"><i class="fas fa-crosshairs"></i> 状态:</span>
+                    <span id="statusText" class="value">等待GPS信号...</span>
+                </div>
+                <div class="status-item">
+                    <span class="label"><i class="fas fa-hashtag"></i> 目标:</span>
+                    <span id="targetId" class="value">--</span>
+                </div>
+                <div class="status-item">
+                    <span class="label"><i class="fas fa-ruler"></i> 距离:</span>
+                    <span id="distanceText" class="value">-- 米</span>
+                </div>
+                <div class="status-item">
+                    <span class="label"><i class="fas fa-bullseye"></i> 签到半径:</span>
+                    <span id="checkinRadiusText" class="value">-- 米</span>
+                </div>
+                <div class="status-item">
+                    <span class="label"><i class="fas fa-map-marker-alt"></i> 坐标:</span>
+                    <span id="coordinatesText" class="value">--, --</span>
+                </div>
+            </div>
+
+            <!-- 核心罗盘 -->
+            <div class="panel compass-panel">
+                <div class="compass-container">
+                    <canvas id="compassCanvas" width="300" height="300"></canvas>
+                    <div class="compass-center"></div>
+                </div>
+                <div class="compass-hint">红色指针指向目标，请按此方向移动</div>
+            </div>
+
+            <!-- 控制按钮 -->
+            <div class="panel control-panel">
+                <button id="newTargetBtn" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> 生成新目标
+                </button>
+                <button id="checkInBtn" class="btn btn-success">
+                    <i class="fas fa-check-circle"></i> 签到
+                </button>
+                <button id="historyBtn" class="btn btn-secondary">
+                    <i class="fas fa-history"></i> 签到历史
+                </button>
+            </div>
+
+            <!-- 日志区域 -->
+            <div class="panel log-panel">
+                <h3><i class="fas fa-clipboard-list"></i> 活动日志</h3>
+                <div id="logContainer" class="log-container">
+                    <div class="log-entry">游戏已启动。正在初始化...</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>使用浏览器地理定位API | 数据保存在本地 | 版本 1.0.0</p>
+        </footer>
+    </div>
+
+    <!-- 历史记录模态框 -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-history"></i> 签到历史</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="historyList"></div>
+                <button id="clearHistoryBtn" class="btn btn-warning">
+                    <i class="fas fa-trash-alt"></i> 清空历史
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
